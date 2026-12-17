@@ -1,0 +1,236 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10152b">
+  <title>OpportunityGap | Discover Your Next Opportunity</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="OpportunityGap home">
+        <span class="brand-mark">O</span>
+        <span class="brand-name">Opportunity<span>Gap</span></span>
+      </a>
+
+      <div class="sidebar-label">MENU</div>
+      <nav class="navigation" aria-label="Main navigation">
+        <button class="nav-link active" data-page="dashboard" title="Dashboard">
+          <span class="nav-icon">⌂</span><span>Dashboard</span>
+        </button>
+        <button class="nav-link" data-page="explore" title="Explore">
+          <span class="nav-icon">⌕</span><span>Explore</span>
+        </button>
+        <button class="nav-link" data-page="saved" title="Saved">
+          <span class="nav-icon">♡</span><span>Saved</span>
+          <span class="nav-count" id="savedCount">0</span>
+        </button>
+        <button class="nav-link" data-page="profile" title="My Profile">
+          <span class="nav-icon">◎</span><span>My Profile</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="sidebar-tip">
+          <span class="tip-icon">✦</span>
+          <strong>Stay ahead</strong>
+          <p>Discover opportunities that match your goals.</p>
+        </div>
+        <button class="nav-link" id="sidebarThemeToggle" title="Toggle theme">
+          <span class="nav-icon" id="sidebarThemeIcon">☾</span><span>Change theme</span>
+        </button>
+        <div class="sidebar-footer">© 2026 OpportunityGap</div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Toggle menu">☰</button>
+        <div class="breadcrumb">Workspace <span>/</span> <strong id="pageBreadcrumb">Dashboard</strong></div>
+        <div class="topbar-actions">
+          <span class="status-pill"><span class="status-dot"></span> Your future starts here</span>
+          <button class="icon-button" id="topThemeToggle" aria-label="Toggle theme" title="Toggle theme">☾</button>
+          <button class="avatar-button" id="topProfileButton" title="Open profile">S</button>
+        </div>
+      </header>
+
+      <div class="page-container">
+        <!-- DASHBOARD -->
+        <section class="page active" id="dashboardPage">
+          <div class="welcome-banner">
+            <div class="welcome-copy">
+              <div class="eyebrow"><span class="sparkle">✦</span> YOUR OPPORTUNITY HUB</div>
+              <h1>Find opportunities.<br><span>Build your future.</span></h1>
+              <p>Discover internships, scholarships, hackathons and competitions — all in one place.</p>
+              <button class="primary-button" data-go="explore">Explore opportunities <span>→</span></button>
+            </div>
+            <div class="welcome-art" aria-hidden="true">
+              <div class="orbit orbit-one"></div>
+              <div class="orbit orbit-two"></div>
+              <div class="art-core">✦</div>
+              <div class="floating-card float-one">🎓 <span>Scholarships</span></div>
+              <div class="floating-card float-two">💻 <span>Internships</span></div>
+              <div class="floating-card float-three">🚀 <span>Hackathons</span></div>
+            </div>
+          </div>
+
+          <div class="section-heading">
+            <div><div class="eyebrow">OVERVIEW</div><h2>Your activity at a glance</h2></div>
+            <span class="muted-text">Keep exploring and growing</span>
+          </div>
+
+          <div class="stats-grid">
+            <article class="stat-card">
+              <div class="stat-top"><span class="stat-icon purple">✧</span><span class="stat-label">Available</span></div>
+              <strong id="totalStat">0</strong><p>Opportunities to explore</p>
+            </article>
+            <article class="stat-card">
+              <div class="stat-top"><span class="stat-icon pink">♡</span><span class="stat-label">Your collection</span></div>
+              <strong id="savedStat">0</strong><p>Saved opportunities</p>
+            </article>
+            <article class="stat-card">
+              <div class="stat-top"><span class="stat-icon blue">◷</span><span class="stat-label">Time matters</span></div>
+              <strong id="closingStat">0</strong><p>Closing in the next 7 days</p>
+            </article>
+          </div>
+
+          <div class="section-heading section-heading-spaced">
+            <div><div class="eyebrow">HANDPICKED FOR YOU</div><h2>Featured opportunities</h2></div>
+            <button class="text-button" data-go="explore">View all <span>→</span></button>
+          </div>
+          <div class="opportunity-grid" id="featuredGrid"></div>
+        </section>
+
+        <!-- EXPLORE -->
+        <section class="page" id="explorePage">
+          <div class="page-intro">
+            <div class="eyebrow">DISCOVER MORE</div>
+            <h1>Explore opportunities</h1>
+            <p>Find the right opportunity to take your next step.</p>
+          </div>
+          <div class="filter-panel">
+            <div class="search-box">
+              <span>⌕</span>
+              <input type="search" id="searchInput" placeholder="Search opportunities, skills or organisations..." aria-label="Search opportunities">
+              <kbd>SEARCH</kbd>
+            </div>
+            <div class="filter-row">
+              <div class="category-filters" id="categoryFilters">
+                <button class="filter-chip active" data-category="All">All</button>
+                <button class="filter-chip" data-category="Internship">Internships</button>
+                <button class="filter-chip" data-category="Scholarship">Scholarships</button>
+                <button class="filter-chip" data-category="Hackathon">Hackathons</button>
+                <button class="filter-chip" data-category="Competition">Competitions</button>
+              </div>
+              <select id="sortSelect" class="sort-select" aria-label="Sort opportunities">
+                <option value="deadline">Sort: Deadline</option>
+                <option value="recent">Recently added</option>
+                <option value="az">Name: A–Z</option>
+              </select>
+            </div>
+          </div>
+          <div class="results-heading"><span id="resultsCount">0 opportunities</span><span class="muted-text">Find something worth pursuing.</span></div>
+          <div class="opportunity-grid" id="exploreGrid"></div>
+          <div class="empty-state hidden" id="exploreEmpty">
+            <div class="empty-icon">⌕</div><h3>No opportunities found</h3>
+            <p>Try a different search or category.</p>
+            <button class="secondary-button" id="clearFilters">Clear filters</button>
+          </div>
+        </section>
+
+        <!-- SAVED -->
+        <section class="page" id="savedPage">
+          <div class="page-intro">
+            <div class="eyebrow">YOUR COLLECTION</div>
+            <h1>Saved opportunities</h1>
+            <p>Keep track of the opportunities you want to come back to.</p>
+          </div>
+          <div class="opportunity-grid" id="savedGrid"></div>
+          <div class="empty-state hidden" id="savedEmpty">
+            <div class="empty-icon">♡</div><h3>Your saved list is empty</h3>
+            <p>Save opportunities you like and they will appear here.</p>
+            <button class="primary-button" data-go="explore">Explore opportunities →</button>
+          </div>
+        </section>
+
+        <!-- PROFILE -->
+        <section class="page" id="profilePage">
+          <div class="page-intro">
+            <div class="eyebrow">YOUR SPACE</div>
+            <h1>Student profile</h1>
+            <p>Add your details to keep your opportunity preferences organised.</p>
+          </div>
+          <div class="profile-layout">
+            <div class="profile-summary">
+              <div class="profile-avatar" id="profileAvatar">S</div>
+              <h2 id="profileNameDisplay">Student Name</h2>
+              <p id="profileCourseDisplay">Your course / year</p>
+              <div class="profile-tag">✦ Opportunity seeker</div>
+              <p class="profile-note">Keep your profile updated as your skills and interests grow.</p>
+            </div>
+            <form class="profile-form" id="profileForm">
+              <div class="form-heading"><h2>Personal information</h2><p>Your details are saved on this device.</p></div>
+              <label>Full name<input type="text" id="profileName" placeholder="Enter your name" required maxlength="60"></label>
+              <div class="form-two-col">
+                <label>Course<input type="text" id="profileCourse" placeholder="e.g. BCA"></label>
+                <label>Current year
+                  <select id="profileYear">
+                    <option value="">Select year</option><option>1st Year</option><option>2nd Year</option><option>3rd Year</option><option>4th Year</option>
+                  </select>
+                </label>
+              </div>
+              <label>Skills <span class="field-hint">(Separate skills with commas)</span><input type="text" id="profileSkills" placeholder="Python, HTML, CSS..."></label>
+              <label>Interests <span class="field-hint">(Separate interests with commas)</span><input type="text" id="profileInterests" placeholder="Web development, AI, design..."></label>
+              <button class="primary-button" type="submit">Save profile <span>→</span></button>
+              <p class="form-feedback" id="profileFeedback" aria-live="polite"></p>
+            </form>
+          </div>
+        </section>
+
+        <footer class="main-footer"><span>Made for students, built for possibilities.</span><span>OpportunityGap <b>✦</b></span></footer>
+      </div>
+    </main>
+  </div>
+
+  <!-- OPPORTUNITY DETAILS MODAL -->
+  <div class="modal-backdrop hidden" id="detailsModal">
+    <div class="modal-card details-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" data-close-modal aria-label="Close">×</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <!-- ADD OPPORTUNITY MODAL -->
+  <div class="modal-backdrop hidden" id="addModal">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="addModalTitle">
+      <button class="modal-close" data-close-modal aria-label="Close">×</button>
+      <div class="eyebrow">CONTRIBUTE</div>
+      <h2 id="addModalTitle">Add an opportunity</h2>
+      <p class="modal-subtitle">Add an opportunity to your local demo collection.</p>
+      <form id="addOpportunityForm" class="add-form">
+        <label>Opportunity title<input id="addTitle" required maxlength="100" placeholder="e.g. Student Developer Internship"></label>
+        <label>Organisation<input id="addOrg" required maxlength="80" placeholder="Organisation name"></label>
+        <div class="form-two-col">
+          <label>Category<select id="addCategory"><option>Internship</option><option>Scholarship</option><option>Hackathon</option><option>Competition</option></select></label>
+          <label>Deadline<input id="addDeadline" type="date" required></label>
+        </div>
+        <label>Short description<textarea id="addDescription" rows="3" required maxlength="350" placeholder="What is this opportunity about?"></textarea></label>
+        <label>Application link <span class="field-hint">(Optional)</span><input id="addLink" type="url" placeholder="https://example.com"></label>
+        <button class="primary-button" type="submit">Add opportunity <span>→</span></button>
+      </form>
+    </div>
+  </div>
+
+  <button class="floating-add" id="openAddModal" aria-label="Add opportunity" title="Add opportunity">+</button>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
